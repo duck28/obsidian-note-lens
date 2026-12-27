@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+dist/
+data.json
+.obsidian/
+.env
+.env.*
+*.log
+*.zip
+
+/main.js

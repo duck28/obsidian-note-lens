@@ -9,7 +9,6 @@
 }
 .nl-modal .modal-title { font-size: 1.25em; letter-spacing: -.025em; font-weight: 650; }
 .nl-modal .nl-root { display:flex; flex-direction:column; min-height:0; flex:1; overflow:hidden; }
-.nl-root [hidden] { display:none !important; }
 .nl-root button, .nl-icon, .nl-bar, .nl-local, .nl-head, .nl-chip, .nl-foot, .nl-actions {
   display:flex; align-items:center; gap:7px;
 }
@@ -74,7 +73,7 @@
 .nl-snippet { color:var(--text-muted); line-height:1.5; user-select:text; overflow-wrap:anywhere; }
 .nl-foot { flex-wrap:wrap; }
 .nl-head .dropdown { max-width:100%; }
-.nl-root .nl-head button[hidden] { display:none !important; }
+.nl-root :is(.nl-head, .nl-foot) button[hidden] { display:none; }
 @media (max-width:540px), (max-height:530px) {
   .nl-root .nl-foot .nl-muted:not(:empty) { display:block; flex:1; }
 }

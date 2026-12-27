@@ -22,7 +22,7 @@ The default embedding model is [BGE-M3](https://ollama.com/library/bge-m3). **No
 
 ## Install or update
 
-1. Download the installer ZIP **Note-Lens-1.3.2.zip** from the [GitHub release](https://github.com/duck28/obsidian-note-lens/releases/tag/1.3.2). Extract the **note-lens** folder inside your vault’s `.obsidian/plugins/` directory. If you downloaded the individual assets, create the folder yourself.
+1. Download `main.js`, `manifest.json` and `styles.css` from the [GitHub release](https://github.com/duck28/obsidian-note-lens/releases/tag/1.3.3). Create a folder named `note-lens` inside your vault’s `.obsidian/plugins/` directory and put all three files there. GitHub’s automatic source archives require a build before installation.
 2. Confirm that `main.js`, `manifest.json` and `styles.css` sit directly inside `.obsidian/plugins/note-lens/`. On macOS, **Command + Shift + .** shows hidden folders in Finder.
 3. Restart Obsidian, open **Settings → Community plugins** and enable **Note Lens**. Open **Note Lens: Open sidebar** from the command palette.
 
@@ -97,7 +97,9 @@ The desktop plugin uses Ollama on port 11434 and llama.cpp on 8080 by default. C
 Note Lens is free to use. No plugin account, hosted API or telemetry is required. Model downloads are separate from the plugin. Keep the local servers under your control.
 
 - **Local network access.** The plugin uses HTTP on `127.0.0.1` for model discovery, embedding and chat. It sends vault content to the configured local processes as described above. Local services can log or forward data. Review server policies before processing confidential files.
-- **Access outside the vault.** Obsidian’s IndexedDB stores the device-local index in the application profile. On macOS, enabling OCR starts `/usr/bin/osascript` with a fixed Vision script and streams image bytes through standard input. The plugin can reveal a selected file in the system file manager. It does not scan other folders or download executables.
+- **Vault enumeration.** To find new files, Note Lens lists paths across the vault, then filters by supported file types and your exclusions before indexing. The note picker lists Markdown files so you can select individual notes.
+- **Clipboard.** Choosing **Copy** writes the answer to your clipboard. Note Lens never reads clipboard contents.
+- **Access outside the vault.** Obsidian’s IndexedDB stores the device-local index in the application profile. On macOS, enabling OCR starts `/usr/bin/osascript` with a fixed Vision script and streams image bytes through standard input. The plugin invokes the executable directly without a shell. File paths and note text never become commands. The plugin can reveal a selected file in the system file manager. It does not scan other folders or download executables.
 
 - Requests use IPv4 loopback only. No redirects, telemetry, web search or automatic downloads. Opening the dialog queries the model list. In Selected notes mode, asking sends the chosen text, vault-relative source paths, question and up to two recent exchanges (6,000 history characters combined). Index exclusions apply only to vault mode. Switching models keeps this context. Clear the chat before switching if you want a fresh start.
 - Note Lens rejects recognizable Ollama cloud tags and remote model metadata. A local server can itself forward or log requests. For an extra safeguard, [disable Ollama cloud features](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features). The plugin leaves server settings alone.
@@ -107,6 +109,6 @@ Note Lens is free to use. No plugin account, hosted API or telemetry is required
 
 ## Development
 
-Use Node.js 24 LTS and npm. From the repository root, run `npm ci --ignore-scripts` and `npm run check` for the production build, Obsidian lint rules, tests and release validation. Run `npm run build` to regenerate `main.js` alone. Tests use synthetic data and temporary loopback servers. The plugin has no npm runtime dependencies. Copy the three runtime files to a test vault for manual checks. See [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and the [release checklist](RELEASING.md) for packaging and verification.
+Use Node.js 24 LTS and npm. From the repository root, run `npm ci --ignore-scripts` and `npm run check` for the production build, Obsidian lint rules, tests and release validation. Run `npm run build` to regenerate `main.js` alone. Tests use synthetic data and temporary loopback servers. The plugin has no npm runtime dependencies. Copy the three runtime files to a test vault for manual checks. To make a local installer ZIP, run `python3 package.py` and extract the `note-lens` folder from the installer under `dist/<version>/`. See [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and the [release checklist](RELEASING.md) for packaging and verification.
 
 The [Obsidian sample plugin](https://github.com/obsidianmd/obsidian-sample-plugin#manually-installing-the-plugin), [Ollama embedding API](https://docs.ollama.com/api/embed), [Ollama chat API](https://docs.ollama.com/api/chat) and [llama.cpp server API](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) document the installation layout and server interfaces.

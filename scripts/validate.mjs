@@ -23,7 +23,8 @@ assert.equal(pkg.license, "MIT");
 for (const metadata of [pkg, lock, lock.packages[""]]) assert.equal(metadata.version, version);
 if (process.argv.length > 2) assert.equal(process.argv[2], version, "Tag must match manifest");
 assert.ok(read("CHANGELOG.md").startsWith("# Release history\n\n## " + version + "\n"));
-assert.ok(read("README.md").includes("Note-Lens-" + version + ".zip"));
+assert.ok(read("README.md").includes("https://github.com/duck28/obsidian-note-lens/releases/tag/" + version + ")"));
+assert.doesNotMatch(read("styles.css"), /!\s*important\b/i, "Prefer scoped selectors in plugin CSS");
 assert.match(read("LICENSE"), /^MIT License/);
 for (const file of ["main.js", "styles.css", "CONTRIBUTING.md", "SECURITY.md"]) {
   assert.ok(read(file).trim(), "Empty file " + file);

@@ -1,5 +1,11 @@
 # Release history
 
+## 1.3.3
+
+- Keep hidden controls out of the sidebar and dialog with a scoped CSS selector. Chat layout and button behavior stay the same.
+- Attach only `main.js`, `manifest.json` and `styles.css` to GitHub releases. SHA-256 checksums appear in the release notes. Run `python3 package.py` from the source tree to build the installer ZIP locally.
+- Document vault enumeration, clipboard writes and optional macOS OCR. The JavaScript bundle is unchanged from 1.3.2.
+
 ## 1.3.2
 
 - Make Note Lens settings searchable on Obsidian 1.13 and later while retaining the settings tab for older versions.

@@ -4,7 +4,7 @@ Use the source tree as the repository root. Publish only reviewed code and docum
 
 ## Build and verify
 
-1. Match the release version in `manifest.json`, `package.json`, `package-lock.json`, `README.md` and `CHANGELOG.md`. Map the version to its minimum supported Obsidian version in `versions.json`. Use a plain numeric tag matching the manifest, for example `1.3.2`.
+1. Match the release version in `manifest.json`, `package.json`, `package-lock.json`, `README.md` and `CHANGELOG.md`. Map the version to its minimum supported Obsidian version in `versions.json`. Use a plain numeric tag matching the manifest, for example `1.3.3`.
 2. Use Node.js 24 LTS. Run `npm ci --ignore-scripts`, `npm run check` and `npm audit`. Review the generated file against the source.
 3. Run `python3 package.py` using Python 3.9 or later. This stages the runtime assets, manual installer, source archive and checksums under `dist/<version>/`. Each build includes only the listed release files.
 4. Extract the manual ZIP in a disposable vault. Confirm the plugin loads, the sidebar opens and pins, and the status bar remains visible. Run the checks below.
@@ -19,8 +19,8 @@ Use the source tree as the repository root. Publish only reviewed code and docum
 
 ## Publication
 
-Push the reviewed commit to main and confirm the checks pass. Push a tag on that commit matching the exact manifest version without a prefix. The release workflow runs the checks again, verifies the tag, packages and attests the build, then publishes **main.js**, **manifest.json** and **styles.css** individually alongside the archives and checksums.
+Push the reviewed commit to main and confirm the checks pass. Push a tag on that commit matching the exact manifest version without a prefix. The release workflow runs the checks again, verifies the tag, packages and attests the build, then publishes **main.js**, **manifest.json** and **styles.css** as the only three uploaded assets. Include their SHA-256 checksums in the release notes. Keep the optional ZIPs and checksum file local.
 
-Download the release into an empty directory. Run `shasum -a 256 -c SHA256SUMS.txt` and `gh attestation verify main.js --repo duck28/obsidian-note-lens`. Compare all three runtime files with a clean local build from the tag and check that the default branch manifest is publicly readable.
+Download the release into an empty directory. Compare `shasum -a 256 main.js manifest.json styles.css` with the release notes and run `gh attestation verify main.js --repo duck28/obsidian-note-lens`. Compare all three runtime files with a clean local build from the tag and check that the default branch manifest is publicly readable.
 
 For the first listing, follow [Obsidian’s submission guide](https://docs.obsidian.md/plugins/releasing/submit-plugin) and link the repository in the [Community directory](https://community.obsidian.md/). Address review feedback before announcing availability.
